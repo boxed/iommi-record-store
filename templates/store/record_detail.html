@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display:flex; gap:2rem; flex-wrap:wrap">
+    <div class="cover" style="width:280px; height:280px; font-size:5rem;">
+        <i class="fa-solid fa-compact-disc"></i>
+    </div>
+    <div style="flex:1; min-width:280px">
+        <h1>{{ record.title }}</h1>
+        <h2 style="color:#6b625a; font-weight:400">{{ record.artist }}</h2>
+        <table class="table" style="max-width:420px">
+            <tr><th>Format</th><td>{{ record.get_record_format_display }}</td></tr>
+            {% if record.genre %}<tr><th>Genre</th><td>{{ record.genre }}</td></tr>{% endif %}
+            {% if record.label %}<tr><th>Label</th><td>{{ record.label }}</td></tr>{% endif %}
+            {% if record.release_year %}<tr><th>Year</th><td>{{ record.release_year }}</td></tr>{% endif %}
+            <tr><th>Price</th><td><strong>{{ record.price }} kr</strong></td></tr>
+            <tr><th>In stock</th><td>{% if record.in_stock %}{{ record.stock_quantity }}{% else %}<span class="badge_out">Sold out</span>{% endif %}</td></tr>
+        </table>
+        {% if record.description %}<p>{{ record.description }}</p>{% endif %}
+        {% if record.in_stock %}
+            <a class="btn btn-primary btn-lg" href="/store/{{ record.pk }}/add/">Add to cart</a>
+        {% endif %}
+        <a class="btn btn-link" href="/store/">← Back to browsing</a>
+    </div>
+</div>
+{% endblock %}

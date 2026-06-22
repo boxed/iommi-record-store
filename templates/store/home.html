@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>Groove Cellar Records</h1>
+    <p>New &amp; used vinyl, CDs and cassettes. Plus a back room full of gear to rent.</p>
+    <a class="btn btn-light" href="/store/">Browse the crates</a>
+</section>
+
+<h2 class="section_title">Fresh in the bins</h2>
+<div class="record_grid">
+    {% for record in featured %}
+        <a class="record_card" href="/store/{{ record.pk }}/">
+            <div class="cover"><i class="fa-solid fa-compact-disc"></i></div>
+            <span class="title">{{ record.title }}</span>
+            <span class="artist">{{ record.artist }}</span>
+            <span class="price">{{ record.price }} kr</span>
+        </a>
+    {% empty %}
+        <p>No records in stock yet — check back soon.</p>
+    {% endfor %}
+</div>
+{% endblock %}

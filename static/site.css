@@ -1,0 +1,138 @@
+:root {
+    --accent: #b5651d;
+    --accent-dark: #7d4011;
+    --ink: #1d1a17;
+}
+
+body { margin: 0; color: var(--ink); }
+.page_main { padding: 1.5rem 2rem; max-width: 1200px; }
+
+/* ---- shared chrome ---- */
+.messages { list-style: none; padding: 0.5rem 2rem; margin: 0; }
+.messages .msg { padding: 0.5rem 0.75rem; border-radius: 6px; margin-bottom: 0.25rem; }
+.messages .success { background: #e6f4ea; }
+.messages .error { background: #fde7e9; }
+.messages .info { background: #e7f1fd; }
+
+/* ---- storefront ---- */
+.store_topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.9rem 2rem; background: var(--ink); color: #fff;
+}
+.store_brand { color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.store_nav a { color: #f0e9e2; margin-left: 1.25rem; text-decoration: none; }
+.store_nav a:hover { color: #fff; text-decoration: underline; }
+
+.hero {
+    background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+    color: #fff; padding: 3rem 2rem; border-radius: 12px; margin-bottom: 2rem;
+}
+.hero h1 { margin: 0 0 0.5rem; font-size: 2.4rem; }
+
+.record_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.25rem; }
+.record_card {
+    border: 1px solid #e7e0d8; border-radius: 10px; padding: 1rem; background: #fff;
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+}
+.record_card:hover { box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.record_card .cover {
+    aspect-ratio: 1; background: #f3ede5; border-radius: 6px; margin-bottom: 0.75rem;
+    display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 2.5rem;
+}
+.record_card .title { font-weight: 600; }
+.record_card .artist { color: #6b625a; font-size: 0.9rem; }
+.record_card .price { margin-top: auto; font-weight: 700; color: var(--accent-dark); }
+.badge_out { color: #b00020; font-size: 0.85rem; }
+
+/* ---- internal topbar ---- */
+.internal_topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0.6rem 1.5rem; background: #fff; border-bottom: 1px solid #e2e2e2;
+}
+.internal_brand { font-weight: 700; color: var(--accent-dark); }
+
+/* ---- internal sidebar (MainMenu) ---- */
+nav.main_menu, .main_menu {
+    position: fixed; top: 0; left: 0; bottom: 0; width: 240px; overflow-y: auto;
+    background: var(--ink); color: #ddd; padding: 1rem 0;
+}
+/* Brand logo at the top of the sidebar (replaces iommi's default logo).
+   Selectors are scoped under .main_menu to out-specify `.main_menu a`. */
+.main_menu .brand_logo {
+    display: flex; align-items: center; gap: 0.6rem;
+    padding: 1rem 1.25rem 1.25rem; margin-bottom: 0.5rem;
+    color: #fff; text-decoration: none; border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.main_menu .brand_logo:hover { color: #fff; background: none; }
+.brand_logo i { color: var(--accent); font-size: 1.9rem; }
+.brand_logo_text { display: flex; flex-direction: column; font-weight: 700; line-height: 1.05; }
+.brand_logo_text small { font-weight: 600; font-size: 0.6rem; letter-spacing: 0.28em; color: #b8b0a8; }
+
+.main_menu a { color: #ddd; text-decoration: none; display: block; padding: 0.4rem 1.25rem; }
+.main_menu a:hover { background: rgba(255,255,255,0.08); color: #fff; }
+.main_menu .main_menu_sub a { padding-left: 2.25rem; font-size: 0.92rem; color: #bbb; }
+.main_menu li { list-style: none; }
+.main_menu ul { padding: 0; margin: 0; }
+
+.dashboard_cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+.dashboard_card {
+    border: 1px solid #e2e2e2; border-radius: 10px; padding: 1.25rem; background: #fff;
+    display: block; text-decoration: none; color: inherit;
+}
+.dashboard_card:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+.dashboard_card .num { font-size: 2rem; font-weight: 700; color: var(--accent-dark); }
+.dashboard_card .label { color: #666; }
+
+table.table { background: #fff; }
+.section_title { margin-top: 2rem; }
+
+/* Numbers: right-aligned, non-wrapping, tabular figures so columns line up.
+   Applied automatically to numeric columns/fields via the record_store style. */
+.numeric {
+    text-align: right;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+/* A right-aligned column header should sit over its right-aligned cells. */
+th.numeric, .numeric > a { text-align: right; }
+input.numeric { text-align: right; }
+
+/* ---- links & buttons: brand palette ---- */
+/* Content links (table cells, actions, sort headers, …) use the brand accent.
+   `.btn`s and full-card links keep their own styling. */
+.page_main a:not(.btn):not(.record_card):not(.dashboard_card) {
+    color: var(--accent-dark); text-decoration: none;
+}
+.page_main a:not(.btn):not(.record_card):not(.dashboard_card):hover {
+    color: var(--accent); text-decoration: underline;
+}
+
+/* Internal topbar (log out, user). */
+.internal_user a { color: var(--accent-dark); text-decoration: none; }
+.internal_user a:hover { color: var(--accent); }
+
+/* Re-skin Bootstrap's blue buttons to the brand via its CSS variables. */
+.btn-primary {
+    --bs-btn-bg: var(--accent); --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark); --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark); --bs-btn-active-border-color: var(--accent-dark);
+    --bs-btn-disabled-bg: var(--accent); --bs-btn-disabled-border-color: var(--accent);
+}
+.btn-outline-primary {
+    --bs-btn-color: var(--accent-dark); --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent); --bs-btn-hover-border-color: var(--accent);
+    --bs-btn-active-bg: var(--accent-dark); --bs-btn-active-border-color: var(--accent-dark);
+}
+.btn-link { --bs-btn-color: var(--accent-dark); --bs-btn-hover-color: var(--accent); }
+
+
+.main_menu {
+    a:hover, a:hover i, summary:hover, summary:hover a span, details > summary:hover a::after, #compact_menu_toggler:hover {
+        background-color: unset;
+        color: white !important;
+    }
+
+    li:hover {
+        background-color: grey;
+    }
+}

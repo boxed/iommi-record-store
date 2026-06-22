@@ -1,0 +1,9 @@
+{% extends "iommi/main_menu/menu.html" %}
+
+{# Replace iommi's default logo with the Groove Cellar Records brand. #}
+{% block before_ul %}
+    <a id="menu-logo" class="brand_logo" href="/">
+        <i class="fa-solid fa-record-vinyl"></i>
+        <span class="brand_logo_text">Groove&nbsp;Cellar<small>RECORDS</small></span>
+    </a>
+{% endblock %}

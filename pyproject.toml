@@ -1,0 +1,20 @@
+[project]
+name = "iommi-record-store"
+version = "0.1.0"
+description = "An example iommi business app: a record store with an external storefront and an internal back-office on separate domains."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "django>=5.1",
+    "iommi>=7.11",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "pytest-django>=4.8",
+]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "record_store.settings"
+python_files = ["test_*.py", "*_tests.py", "*__tests.py"]
